@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:21,320
+Students can get the right answer on a test without really understanding it. One of the best ways to find those gaps is to explain the idea to someone else. But that needs a listener who knows what a full explanation contains, and which wrong ideas to listen for. TeachBack gives every student that listener.
+
+2
+00:00:21,820 --> 00:00:37,644
+You pick a concept to teach. There are five built in, from seasons and photosynthesis to electric circuits and recursion. Each one comes with its key ideas and the misconceptions that education research has documented for it.
+
+3
+00:00:38,144 --> 00:00:51,328
+Pip, a curious younger student, opens with a question, and already half-believes a common misconception. The key ideas on the right stay hidden, so the map can't give away the answers.
+
+4
+00:00:51,828 --> 00:01:14,612
+Here I start with the classic wrong answer: summer is when Earth is closer to the Sun. A small AI model running in the browser compares every clause I wrote with every key idea and misconception. It flags the distance misconception, and Pip pushes back the way a good teacher would: then why is it winter in Australia when it's summer here?
+
+5
+00:01:15,112 --> 00:01:31,824
+I rethink it. Pip notices that my answer no longer states the misconception, and marks it as corrected after the challenge. Then it asks about the most important idea I still haven't explained: why direct sunlight heats more.
+
+6
+00:01:32,324 --> 00:01:48,003
+As I keep explaining, the understanding map fills in. Each tick shows the exact sentence that earned it, so students can see why. If the model misreads something, one click on, that's not what I meant, overrules it.
+
+7
+00:01:48,503 --> 00:02:04,064
+When I finish, I get a report. What I explained, the misconception I changed my mind about, and what to review next, with a one-line correction for each. It downloads as Markdown or saves to a class log.
+
+8
+00:02:04,564 --> 00:02:19,835
+For teachers, class insights reads a whole class's written explanations in seconds. It names the two ideas to re-teach first, and counts the misconceptions in the room, with the question to ask the class to challenge each one.
+
+9
+00:02:20,335 --> 00:02:30,255
+The heat map shows who explained which idea. Everything runs on the teacher's own device, so no student data is uploaded anywhere.
+
+10
+00:02:30,755 --> 00:02:42,739
+Teachers can add any concept in plain text, with the ways students phrase each idea, and Pip's challenge question for each misconception. No code and no account.
+
+11
+00:02:43,239 --> 00:03:09,863
+How well does it listen? On a labelled set, with thresholds tuned on three concepts and two concepts held out, it found misconceptions with eighty-six percent precision and a hundred percent recall. The key trick is competition between ideas, which raised key-idea precision from thirty-four to seventy-two percent. The method, the failure cases, and a plan for a classroom study are all in the repository.
+
+12
+00:03:10,363 --> 00:03:21,027
+It works on a phone too, and after the first load it works offline. It's free, needs no API key, and runs completely in the browser.
+
+13
+00:03:21,527 --> 00:03:30,775
+TeachBack. Learn it by teaching it. Try it at reet24-del dot github dot io slash teachback.

@@ -1,0 +1,32 @@
+{
+  "name": "teachback",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Learn by teaching: explain a concept to Pip, a curious AI learner that runs in your browser, and see exactly which ideas you understand and which misconceptions you hold.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --port 4173",
+    "test": "vitest run",
+    "eval": "node scripts/eval.ts",
+    "shots": "node scripts/shots.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@huggingface/transformers": "^3.8.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "puppeteer-core": "^26.1.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "homepage": "https://reet24-del.github.io/teachback/",
+  "author": "Reet Singh"
+}

@@ -1,0 +1,58 @@
+{
+ "voice": "en-IN-NeerjaNeural",
+ "rate": "+6%",
+ "slides": [
+  {
+   "html": "/workspace/hackathons/constructed-teachback/video-work/title.html",
+   "vo": "Students can get the right answer on a test without really understanding it. One of the best ways to find those gaps is to explain the idea to someone else. But that needs a listener who knows what a full explanation contains, and which wrong ideas to listen for. TeachBack gives every student that listener."
+  },
+  {
+   "image": "/workspace/hackathons/constructed-teachback/screenshots/01-home.png",
+   "vo": "You pick a concept to teach. There are five built in, from seasons and photosynthesis to electric circuits and recursion. Each one comes with its key ideas and the misconceptions that education research has documented for it."
+  },
+  {
+   "image": "/workspace/hackathons/constructed-teachback/screenshots/02-pip-opener.png",
+   "vo": "Pip, a curious younger student, opens with a question, and already half-believes a common misconception. The key ideas on the right stay hidden, so the map can't give away the answers."
+  },
+  {
+   "image": "/workspace/hackathons/constructed-teachback/screenshots/03-misconception-pushback.png",
+   "vo": "Here I start with the classic wrong answer: summer is when Earth is closer to the Sun. A small AI model running in the browser compares every clause I wrote with every key idea and misconception. It flags the distance misconception, and Pip pushes back the way a good teacher would: then why is it winter in Australia when it's summer here?"
+  },
+  {
+   "image": "/workspace/hackathons/constructed-teachback/screenshots/04-second-turn.png",
+   "vo": "I rethink it. Pip notices that my answer no longer states the misconception, and marks it as corrected after the challenge. Then it asks about the most important idea I still haven't explained: why direct sunlight heats more."
+  },
+  {
+   "image": "/workspace/hackathons/constructed-teachback/screenshots/05-map-filling.png",
+   "vo": "As I keep explaining, the understanding map fills in. Each tick shows the exact sentence that earned it, so students can see why. If the model misreads something, one click on, that's not what I meant, overrules it."
+  },
+  {
+   "image": "/workspace/hackathons/constructed-teachback/screenshots/06-report.png",
+   "vo": "When I finish, I get a report. What I explained, the misconception I changed my mind about, and what to review next, with a one-line correction for each. It downloads as Markdown or saves to a class log."
+  },
+  {
+   "image": "/workspace/hackathons/constructed-teachback/screenshots/07-class-insights.png",
+   "vo": "For teachers, class insights reads a whole class's written explanations in seconds. It names the two ideas to re-teach first, and counts the misconceptions in the room, with the question to ask the class to challenge each one."
+  },
+  {
+   "image": "/workspace/hackathons/constructed-teachback/screenshots/08-class-heatmap.png",
+   "vo": "The heat map shows who explained which idea. Everything runs on the teacher's own device, so no student data is uploaded anywhere."
+  },
+  {
+   "image": "/workspace/hackathons/constructed-teachback/screenshots/09-builder.png",
+   "vo": "Teachers can add any concept in plain text, with the ways students phrase each idea, and Pip's challenge question for each misconception. No code and no account."
+  },
+  {
+   "image": "/workspace/hackathons/constructed-teachback/screenshots/10-how-it-works.png",
+   "vo": "How well does it listen? On a labelled set, with thresholds tuned on three concepts and two concepts held out, it found misconceptions with eighty-six percent precision and a hundred percent recall. The key trick is competition between ideas, which raised key-idea precision from thirty-four to seventy-two percent. The method, the failure cases, and a plan for a classroom study are all in the repository."
+  },
+  {
+   "image": "/workspace/hackathons/constructed-teachback/screenshots/12-mobile-session.png",
+   "vo": "It works on a phone too, and after the first load it works offline. It's free, needs no API key, and runs completely in the browser."
+  },
+  {
+   "html": "/workspace/hackathons/constructed-teachback/video-work/end.html",
+   "vo": "TeachBack. Learn it by teaching it. Try it at reet24-del dot github dot io slash teachback."
+  }
+ ]
+}
