@@ -24,22 +24,29 @@ export default function App() {
   const [modelPct, setModelPct] = useState<number | null>(null);
   const warm = () => { setModelPct(p => p ?? 0); loadModel(setModelPct).then(() => setModelPct(100)).catch(() => setModelPct(null)); };
   const startPack = (id: string) => { setPackId(id); setView("teach"); warm(); };
+  const [easy, setEasyS] = useState<boolean>(() => store.get("tb.easy", false));
+  const [voice, setVoiceS] = useState<boolean>(() => store.get("tb.voice", false));
+  const setEasy = (v: boolean) => { setEasyS(v); store.set("tb.easy", v); };
+  const setVoice = (v: boolean) => { setVoiceS(v); store.set("tb.voice", v); if (!v) window.speechSynthesis?.cancel(); };
+  useEffect(() => { document.body.classList.toggle("easy", easy); }, [easy]);
 
   return (
     <div className="app">
       <header className="top">
-        <div className="brand" onClick={() => { setPackId(null); setView("teach"); }}><span className="logo">🐣</span> TeachBack <small>learn it by teaching it</small></div>
-        <nav>
+        <button className="brand" aria-label="TeachBack home" onClick={() => { setPackId(null); setView("teach"); }}><span className="logo" aria-hidden="true">🐣</span> TeachBack <small>learn it by teaching it</small></button>
+        <nav aria-label="Main">
           {(["teach", "class", "build", "about"] as View[]).map(v => (
-            <button key={v} className={view === v ? "on" : ""} onClick={() => { setView(v); if (v !== "about") warm(); }}>
+            <button key={v} className={view === v ? "on" : ""} aria-current={view === v ? "page" : undefined} onClick={() => { setView(v); if (v !== "about") warm(); }}>
               {{ teach: "Teach Pip", class: "Class insights", build: "Build a concept", about: "How it works" }[v]}
             </button>))}
+          {canSpeak && <button className={"toggle" + (voice ? " on" : "")} aria-pressed={voice} onClick={() => setVoice(!voice)} title="Pip reads its questions aloud">🔊 Pip speaks</button>}
+          <button className={"toggle" + (easy ? " on" : "")} aria-pressed={easy} onClick={() => setEasy(!easy)} title="Bigger text, more spacing, softer contrast">Aa Easy reading</button>
         </nav>
       </header>
-      {modelPct !== null && modelPct < 100 && <div className="loadbar"><div style={{ width: modelPct + "%" }} /> <span>Loading Pip's brain on your device (one time, ~45 MB): {modelPct}%</span></div>}
+      {modelPct !== null && modelPct < 100 && <div className="loadbar" role="progressbar" aria-label="Model download" aria-valuemin={0} aria-valuemax={100} aria-valuenow={modelPct}><div style={{ width: modelPct + "%" }} /> <span>Loading Pip's brain on your device (one time, ~45 MB): {modelPct}%</span></div>}
       <main>
         {view === "teach" && !pack && <Home packs={packs} onPick={startPack} />}
-        {view === "teach" && pack && <Session key={pack.id} pack={pack} onBack={() => setPackId(null)} />}
+        {view === "teach" && pack && <Session key={pack.id} pack={pack} voice={voice} onBack={() => setPackId(null)} />}
         {view === "class" && <ClassView packs={packs} />}
         {view === "build" && <Build onSave={p => { const next = [...custom.filter(c => c.id !== p.id), p]; setCustom(next); store.set("tb.custom", next); startPack(p.id); }} />}
         {view === "about" && <About />}
@@ -70,6 +77,14 @@ function Home({ packs, onPick }: { packs: Pack[]; onPick: (id: string) => void }
   );
 }
 
+const canSpeak = typeof window !== "undefined" && "speechSynthesis" in window;
+export function speakable(text: string) { return text.replace(/\p{Extended_Pictographic}/gu, "").replace(/\s+/g, " ").trim(); }
+function say(text: string) {
+  if (!canSpeak) return;
+  const u = new SpeechSynthesisUtterance(speakable(text)); u.rate = 0.95; u.lang = "en-IN";
+  window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+}
+
 function useSpeech(onText: (t: string) => void) {
   const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
   const ref = useRef<any>(null); const [on, setOn] = useState(false);
@@ -84,7 +99,7 @@ function useSpeech(onText: (t: string) => void) {
   return { supported: !!SR, on, toggle };
 }
 
-function Session({ pack, onBack }: { pack: Pack; onBack: () => void }) {
+function Session({ pack, voice, onBack }: { pack: Pack; voice: boolean; onBack: () => void }) {
   const [turns, setTurns] = useState<Turn[]>([{ who: "pip", text: pack.opener }]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -96,6 +111,8 @@ function Session({ pack, onBack }: { pack: Pack; onBack: () => void }) {
   const [err, setErr] = useState("");
   const chatEnd = useRef<HTMLDivElement>(null);
   useEffect(() => { chatEnd.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, [turns]);
+  // Read Pip's newest line aloud when "Pip speaks" is on (Web Speech API, on-device voices, no upload).
+  useEffect(() => { const last = turns[turns.length - 1]; if (voice && last?.who === "pip") say(last.text); }, [turns, voice]);
   const speech = useSpeech(t => setDraft(d => (d ? d + " " : "") + t));
   const said = turns.filter(t => t.who === "you").map(t => t.text);
 
@@ -136,10 +153,11 @@ function Session({ pack, onBack }: { pack: Pack; onBack: () => void }) {
     <section className="session">
       <div className="crumbs"><button className="link" onClick={onBack}>← All concepts</button> <span>{pack.emoji} {pack.title}</span></div>
       <div className="grid">
-        <div className="chat">
+        <div className="chat" role="log" aria-live="polite" aria-label="Conversation with Pip">
           {turns.map((t, i) => (
             <div key={i} className={"bubble " + t.who + (t.tag === "misconception" ? " push" : "")}>
               <span className="who">{t.who === "pip" ? "🐣 Pip" : "You"}</span>{t.text}
+              {t.who === "pip" && canSpeak && <button className="replay" aria-label="Read this aloud" onClick={() => say(t.text)}>🔊</button>}
             </div>))}
           {busy && <div className="bubble pip thinking"><span className="who">🐣 Pip</span>thinking…</div>}
           <div ref={chatEnd} />
@@ -147,7 +165,7 @@ function Session({ pack, onBack }: { pack: Pack; onBack: () => void }) {
             <textarea value={draft} onChange={e => setDraft(e.target.value)} placeholder={said.length ? "Answer Pip…" : "Explain it to Pip in your own words. No jargon needed."} rows={4}
               onKeyDown={e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) send(); }} aria-label="Your explanation" />
             <div className="row">
-              {speech.supported && <button className={"ghost" + (speech.on ? " rec" : "")} onClick={speech.toggle}>{speech.on ? "■ Stop" : "🎤 Speak"}</button>}
+              {speech.supported && <button className={"ghost" + (speech.on ? " rec" : "")} aria-pressed={speech.on} onClick={speech.toggle}>{speech.on ? "■ Stop" : "🎤 Speak"}</button>}
               <span className="tip">Ctrl+Enter to send</span>
               <button className="primary" disabled={!draft.trim() || busy} onClick={send}>{said.length ? "Answer Pip" : "Explain to Pip"}</button>
             </div>

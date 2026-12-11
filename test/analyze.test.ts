@@ -108,3 +108,14 @@ describe("parseClass", () => {
     expect(c[2].text).toBe("Days are longer.");
   });
 });
+
+import { readFileSync } from "node:fs";
+describe("installable offline app", () => {
+  it("has a manifest with icons and a service worker that caches the app shell", () => {
+    const m = JSON.parse(readFileSync("public/manifest.webmanifest", "utf8"));
+    expect(m.display).toBe("standalone");
+    expect(m.icons).toHaveLength(2);
+    expect(readFileSync("public/sw.js", "utf8")).toContain("./index.html");
+    expect(readFileSync("index.html", "utf8")).toContain('rel="manifest"');
+  });
+});

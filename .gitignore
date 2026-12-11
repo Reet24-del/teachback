@@ -4,3 +4,5 @@ dist
 demo/*-work
 demo/*.mp4
 SUBMISSION.md
+SUBMISSION-*.md
+sv-buildathon/

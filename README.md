@@ -15,6 +15,17 @@ TeachBack gives every student that listener. You explain a concept to **Pip**, a
 
 At the end you get an **understanding map**: what you explained (with the sentence that earned each tick), what to review next, misconceptions with a short correction, and the conversation, as Markdown you can copy or download.
 
+## Accessibility and low-bandwidth use
+
+* **🔊 Pip speaks**: Pip reads each question aloud (on-device browser voices), and every Pip message has a replay button. With 🎤 Speak, a student can do a whole session without reading or typing.
+* **Aa Easy reading**: bigger text, wider letter and line spacing, softer background, for dyslexic and low-vision readers.
+* **Works offline and installs like an app** after the first visit (service worker plus the browser-cached model): useful where data is expensive or patchy. `scripts/offline-check.mjs` reloads the app with the network cut and teaches Pip again.
+* Keyboard focus rings, a labelled live conversation log, labelled controls and progress semantics for screen readers.
+
+| Teach Pip (phone, Easy reading, offline) |
+|---|
+| <img src="screenshots/mobile-easy-reading-offline.png" width="300" alt="TeachBack on a phone with Easy reading on"> |
+
 ## For teachers
 
 * **Class insights**: paste a class's written explanations (separated by `---`) and get, in seconds, a heat map of which ideas each student explained, how many students hold each misconception, the two ideas to re-teach first, and the question to ask the class to challenge each misconception. Everything is processed on the teacher's device; no student data is uploaded.
